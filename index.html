@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulysse Media — Plateforme Multimédia</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:       #1A3D8F;
+  --navy:       #00023D;
+  --accent:     #2A5BD7;
+  --soft:       #EEF3FF;
+  --mid:        #C7D7FF;
+  --white:      #ffffff;
+  --off:        #F7F9FF;
+  --text:       #0D1B3E;
+  --muted:      #6B7A9F;
+  --border:     #DDE5F8;
+  --shadow:     0 4px 24px rgba(26,61,143,.10);
+  --shadow-lg:  0 16px 60px rgba(26,61,143,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#f0f4ff;}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem;background:rgba(255,255,255,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 4px 28px rgba(26,61,143,.1);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.22rem;color:var(--navy);display:flex;align-items:center;gap:.35rem;}
+.ndot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{color:var(--muted);font-size:.8rem;font-weight:500;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .25s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px;transform:scaleX(0);transition:transform .25s;}
+.nav-links a:hover{color:var(--blue);}
+.nav-links a:hover::after{transform:scaleX(1);}
+
+/* PROGRESS DOTS */
+.pdots{position:fixed;right:1.6rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.8rem;z-index:50;}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--mid);cursor:pointer;transition:all .3s;}
+.pdot.active{background:var(--accent);transform:scale(1.45);}
+.pdot:hover{background:var(--accent);}
+
+/* SECTIONS */
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:6rem 4rem;position:relative;overflow:hidden;}
+.si{max-width:1100px;width:100%;}
+.alt{background:var(--off);}
+
+/* LABELS */
+.lbl{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.85rem;}
+.lbl::before{content:'';width:16px;height:2px;background:var(--accent);border-radius:2px;}
+.ttl{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,3.5vw,2.75rem);font-weight:800;line-height:1.12;color:var(--navy);margin-bottom:.9rem;}
+.dsc{font-size:.97rem;color:var(--muted);line-height:1.8;max-width:560px;}
+
+/* HERO */
+#hero{background:radial-gradient(ellipse 55% 55% at 75% 50%,var(--soft) 0%,transparent 70%),linear-gradient(160deg,#F0F5FF 0%,#fff 60%);}
+.hero-badge{display:inline-flex;align-items:center;gap:.6rem;background:var(--soft);border:1px solid var(--mid);border-radius:100px;padding:.42rem 1.1rem;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.9rem;animation:fadeUp .7s ease both;}
+.hbdot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;}
+h1.ht{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5.5vw,5rem);font-weight:800;line-height:1.06;color:var(--navy);margin-bottom:1.4rem;animation:fadeUp .7s .12s ease both;}
+h1.ht .hl{color:var(--accent);position:relative;display:inline-block;}
+h1.ht .hl::after{content:'';position:absolute;bottom:3px;left:0;right:0;height:4px;background:var(--mid);border-radius:4px;z-index:-1;}
+.hsub{font-size:1rem;color:var(--muted);line-height:1.8;max-width:520px;margin-bottom:2.6rem;animation:fadeUp .7s .24s ease both;}
+.hbtns{display:flex;gap:.9rem;flex-wrap:wrap;animation:fadeUp .7s .36s ease both;}
+.bp{background:var(--blue);color:#fff;padding:.85rem 2rem;border-radius:10px;border:none;font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background .3s,transform .2s,box-shadow .3s;box-shadow:0 4px 20px rgba(26,61,143,.28);}
+.bp:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 8px 30px rgba(26,61,143,.35);}
+.bo{background:transparent;color:var(--blue);padding:.85rem 2rem;border-radius:10px;border:2px solid var(--mid);font-size:.86rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s;}
+.bo:hover{border-color:var(--accent);background:var(--soft);transform:translateY(-2px);}
+
+.hfloat{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:330px;animation:floatIn .9s .5s ease both;}
+.hcard{background:#fff;border:1px solid var(--border);border-radius:20px;padding:1.7rem;box-shadow:var(--shadow-lg);}
+.hcard-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.hcard-ico{width:34px;height:34px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.hcard-head span{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--navy);}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1.1rem;}
+.sbox{background:var(--off);border:1px solid var(--border);border-radius:11px;padding:.85rem .4rem;text-align:center;}
+.snum{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;color:var(--blue);}
+.slbl{font-size:.62rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase;margin-top:.1rem;}
+.bitem{margin-bottom:.75rem;}
+.bitem:last-child{margin-bottom:0;}
+.bmeta{display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:.3rem;}
+.bmeta span:first-child{color:var(--text);font-weight:500;}
+.bmeta span:last-child{color:var(--accent);font-weight:700;}
+.bbg{height:5px;background:var(--soft);border-radius:10px;overflow:hidden;}
+.bfill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--accent));animation:barGrow 1.4s 1s ease both;}
+
+/* MARQUEE */
+.mwrap{overflow:hidden;padding:1.1rem 0;background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.mtrack{display:flex;gap:2.5rem;white-space:nowrap;animation:marquee 25s linear infinite;}
+.mitem{display:flex;align-items:center;gap:.65rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+.msep{color:var(--mid);font-size:.5rem;}
+
+/* PROBLEMATIQUE */
+#problematique{background:var(--white);}
+.prlayout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.pritems{display:flex;flex-direction:column;gap:.85rem;margin-top:1.8rem;}
+.pritem{display:flex;align-items:flex-start;gap:.9rem;background:#fff;border:1px solid var(--border);border-radius:13px;padding:1rem 1.2rem;box-shadow:0 2px 12px rgba(26,61,143,.05);opacity:0;transform:translateX(-25px);transition:opacity .5s,transform .5s,box-shadow .3s;}
+.pritem:hover{box-shadow:0 6px 24px rgba(26,61,143,.1);}
+.pritem.visible{opacity:1;transform:translateX(0);}
+.prico{width:36px;height:36px;border-radius:9px;background:var(--soft);border:1px solid var(--mid);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.prtxt strong{display:block;font-size:.86rem;font-weight:600;color:var(--navy);margin-bottom:.18rem;}
+.prtxt span{font-size:.76rem;color:var(--muted);}
+.qcard{background:var(--blue);border-radius:20px;padding:2.1rem;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(26,61,143,.25);}
+.qcard::before{content:'"';position:absolute;top:-1.5rem;right:1.5rem;font-family:'Syne',sans-serif;font-size:9rem;color:rgba(255,255,255,.07);line-height:1;}
+.qcard p{font-size:.97rem;line-height:1.75;font-style:italic;color:rgba(255,255,255,.9);position:relative;}
+.qcard p strong{color:#fff;font-style:normal;}
+.exsols{margin-top:1.7rem;display:flex;flex-direction:column;gap:.65rem;}
+.exlbl{font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.35rem;}
+.exrow{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--border);border-radius:10px;padding:.8rem 1rem;box-shadow:0 2px 8px rgba(26,61,143,.04);}
+.exname{font-size:.84rem;font-weight:600;color:var(--navy);}
+.exlim{font-size:.72rem;color:var(--muted);}
+.extag{font-size:.63rem;background:var(--soft);color:var(--accent);border-radius:100px;padding:.2rem .7rem;font-weight:600;letter-spacing:.06em;}
+
+/* SOLUTION */
+#solution{background:var(--off);}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.8rem;}
+.scard{background:#fff;border:1px solid var(--border);border-radius:17px;padding:1.7rem;box-shadow:var(--shadow);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s,box-shadow .3s,border-color .3s;}
+.scard:hover{box-shadow:0 12px 40px rgba(26,61,143,.12);border-color:var(--mid);}
+.scard.visible{opacity:1;transform:translateY(0);}
+.sico{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:1.1rem;}
+.scard h3{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;color:var(--navy);margin-bottom:.45rem;}
+.scard p{font-size:.78rem;color:var(--muted);line-height:1.65;}
+
+/* ROLES */
+#roles{background:var(--white);}
+.rtabs{display:flex;gap:.55rem;margin:1.8rem 0 2.4rem;flex-wrap:wrap;}
+.rtab{padding:.6rem 1.5rem;border-radius:100px;font-size:.8rem;font-weight:600;cursor:pointer;border:2px solid var(--border);background:#fff;color:var(--muted);transition:all .3s;}
+.rtab:hover{border-color:var(--mid);color:var(--blue);}
+.rtab.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+.rpanel{display:none;}
+.rpanel.active{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;animation:fadeUp .35s ease both;}
+.rbadge{display:inline-flex;align-items:center;gap:.55rem;background:var(--soft);border:1px solid var(--mid);border-radius:100px;padding:.42rem 1.1rem;font-size:.76rem;font-weight:600;color:var(--accent);margin-bottom:1.3rem;}
+.rdesc{font-size:.9rem;color:var(--muted);line-height:1.78;margin-bottom:1.7rem;}
+.rfns{display:flex;flex-direction:column;gap:.55rem;}
+.rfn{display:flex;align-items:flex-start;gap:.75rem;font-size:.81rem;color:var(--text);}
+.rchk{width:19px;height:19px;border-radius:6px;flex-shrink:0;margin-top:1px;background:var(--soft);border:1px solid var(--mid);display:flex;align-items:center;justify-content:center;}
+.rchk svg{width:9px;height:9px;fill:none;stroke:var(--accent);stroke-width:2.5;}
+.rtl{background:var(--off);border:1px solid var(--border);border-radius:19px;padding:1.9rem;}
+.rtlbl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:1.4rem;}
+.tlsteps{display:flex;flex-direction:column;}
+.tlstep{display:flex;gap:1.1rem;align-items:flex-start;padding-bottom:1.3rem;position:relative;}
+.tlstep:last-child{padding-bottom:0;}
+.tlstep:not(:last-child)::after{content:'';position:absolute;left:12px;top:26px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--mid),transparent);}
+.tldot{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:#fff;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;color:var(--accent);}
+.tlb strong{display:block;font-size:.83rem;font-weight:600;color:var(--navy);margin-bottom:.13rem;}
+.tlb span{font-size:.74rem;color:var(--muted);}
+
+/* SERVICES */
+#services{background:var(--off);}
+.svcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.8rem;}
+.svcard{background:#fff;border:1px solid var(--border);border-radius:19px;padding:1.85rem;box-shadow:var(--shadow);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden;}
+.svcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--navy),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.svcard:hover::before{transform:scaleX(1);}
+.svcard:hover{box-shadow:0 16px 48px rgba(26,61,143,.12);border-color:var(--mid);}
+.svcard.visible{opacity:1;transform:translateY(0);}
+.svlogo{width:52px;height:52px;border-radius:14px;background:var(--soft);border:1px solid var(--mid);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.1rem;}
+.svcard h3{font-family:'Syne',sans-serif;font-size:1.02rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;}
+.svrole{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.85rem;}
+.svcard p{font-size:.78rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;}
+.svfs{display:flex;flex-direction:column;gap:.42rem;}
+.svf{display:flex;align-items:center;gap:.5rem;font-size:.75rem;color:var(--text);}
+.sva{color:var(--accent);font-size:.7rem;font-weight:700;flex-shrink:0;}
+
+/* STACK */
+#tech{background:var(--white);min-height:auto;padding:5rem 4rem;}
+.stkhead{text-align:center;margin-bottom:2.8rem;}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;max-width:880px;margin:0 auto;}
+.tpill{background:#fff;border:1.5px solid var(--border);border-radius:13px;padding:1.1rem .9rem;text-align:center;opacity:0;transform:scale(.92);transition:opacity .4s,transform .4s,border-color .3s,box-shadow .3s;cursor:default;}
+.tpill:hover{border-color:var(--accent);box-shadow:0 6px 24px rgba(26,61,143,.1);transform:scale(1.04);}
+.tpill.visible{opacity:1;transform:scale(1);}
+.tpico{font-size:1.5rem;margin-bottom:.45rem;}
+.tpname{font-size:.8rem;font-weight:600;color:var(--navy);}
+.tpcat{font-size:.62rem;color:var(--muted);margin-top:.18rem;letter-spacing:.08em;text-transform:uppercase;}
+
+.divider{height:1px;background:var(--border);margin:0 4rem;}
+
+footer{background:var(--navy);padding:2.8rem 4rem;text-align:center;}
+.flogo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.35rem;color:#fff;margin-bottom:.45rem;}
+.flogo span{color:#4D7EFF;}
+footer p{color:rgba(255,255,255,.4);font-size:.76rem;margin-top:.35rem;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+@keyframes floatIn{from{opacity:0;transform:translateY(-50%) translateX(40px);}to{opacity:1;transform:translateY(-50%) translateX(0);}}
+@keyframes barGrow{from{width:0;}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.6;transform:scale(.85);}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  section,#tech{padding:5rem 1.5rem;}
+  .divider{margin:0 1.5rem;}
+  footer{padding:2rem 1.5rem;}
+  .hfloat{display:none;}
+  h1.ht{font-size:2.5rem;}
+  .prlayout,.sgrid,.svcgrid,.tgrid{grid-template-columns:1fr;}
+  .tgrid{grid-template-columns:repeat(2,1fr);max-width:100%;}
+  .rpanel.active{grid-template-columns:1fr;gap:2rem;}
+  .pdots{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <div class="nav-logo">Ulysse<div class="ndot"></div>Media</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Accueil</a></li>
+    <li><a href="#problematique">Problématique</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#roles">Rôles</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tech">Stack</a></li>
+  </ul>
+</nav>
+
+<div class="pdots" id="pdots">
+  <div class="pdot active" data-t="hero"></div>
+  <div class="pdot" data-t="problematique"></div>
+  <div class="pdot" data-t="solution"></div>
+  <div class="pdot" data-t="roles"></div>
+  <div class="pdot" data-t="services"></div>
+  <div class="pdot" data-t="tech"></div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="si">
+    <div class="hero-badge"><div class="hbdot"></div>Plateforme Web Intégrée · Projet de fin d'études</div>
+    <h1 class="ht">Ulysse Media<br><span class="hl">Plateforme Multimédia</span></h1>
+    <p class="hsub">Une solution Full Stack (React · Node.js · MySQL) pour digitaliser, automatiser et optimiser le cycle de vie complet des projets multimédias — de la demande de devis jusqu'à la livraison finale.</p>
+    <div class="hbtns">
+      <a href="#problematique" class="bp">Découvrir le projet</a>
+      <a href="#solution" class="bo">Voir la solution</a>
+    </div>
+  </div>
+
+  <div class="hfloat">
+    <div class="hcard">
+      <div class="hcard-head">
+        <div class="hcard-ico">📊</div>
+        <span>Vue d'ensemble</span>
+      </div>
+      <div class="srow">
+        <div class="sbox"><div class="snum">3</div><div class="slbl">Rôles</div></div>
+        <div class="sbox"><div class="snum">3</div><div class="slbl">Sprints</div></div>
+        <div class="sbox"><div class="snum">6</div><div class="slbl">Modules</div></div>
+      </div>
+      <div class="bitem">
+        <div class="bmeta"><span>Sprint 1 — Auth &amp; Devis</span><span>✓</span></div>
+        <div class="bbg"><div class="bfill" style="width:100%"></div></div>
+      </div>
+      <div class="bitem">
+        <div class="bmeta"><span>Sprint 2 — Paiement &amp; Projet</span><span>✓</span></div>
+        <div class="bbg"><div class="bfill" style="width:100%;animation-delay:1.2s"></div></div>
+      </div>
+      <div class="bitem">
+        <div class="bmeta"><span>Sprint 3 — Chat &amp; Dashboard</span><span>✓</span></div>
+        <div class="bbg"><div class="bfill" style="width:100%;animation-delay:1.4s"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mwrap">
+  <div class="mtrack">
+    <div class="mitem">React.js <span class="msep">◆</span></div>
+    <div class="mitem">Node.js <span class="msep">◆</span></div>
+    <div class="mitem">Express.js <span class="msep">◆</span></div>
+    <div class="mitem">MySQL <span class="msep">◆</span></div>
+    <div class="mitem">Stripe <span class="msep">◆</span></div>
+    <div class="mitem">Google Calendar <span class="msep">◆</span></div>
+    <div class="mitem">Socket.IO <span class="msep">◆</span></div>
+    <div class="mitem">JWT Auth <span class="msep">◆</span></div>
+    <div class="mitem">Nodemailer SMTP <span class="msep">◆</span></div>
+    <div class="mitem">Scrum Agile <span class="msep">◆</span></div>
+    <div class="mitem">React.js <span class="msep">◆</span></div>
+    <div class="mitem">Node.js <span class="msep">◆</span></div>
+    <div class="mitem">Express.js <span class="msep">◆</span></div>
+    <div class="mitem">MySQL <span class="msep">◆</span></div>
+    <div class="mitem">Stripe <span class="msep">◆</span></div>
+    <div class="mitem">Google Calendar <span class="msep">◆</span></div>
+    <div class="mitem">Socket.IO <span class="msep">◆</span></div>
+    <div class="mitem">JWT Auth <span class="msep">◆</span></div>
+    <div class="mitem">Nodemailer SMTP <span class="msep">◆</span></div>
+    <div class="mitem">Scrum Agile <span class="msep">◆</span></div>
+  </div>
+</div>
+
+<!-- ══ PROBLÉMATIQUE ══ -->
+<section id="problematique">
+  <div class="si">
+    <div class="prlayout">
+      <div>
+        <div class="lbl">Problématique</div>
+        <h2 class="ttl">Un processus manuel &amp; fragmenté</h2>
+        <div class="pritems">
+          <div class="pritem"><div class="prico">📩</div><div class="prtxt"><strong>Demandes non structurées</strong><span>Gestion via emails et messageries sans aucune centralisation</span></div></div>
+          <div class="pritem" style="transition-delay:.1s"><div class="prico">📂</div><div class="prtxt"><strong>Absence de centralisation</strong><span>Aucun espace projet unique et partagé entre les acteurs</span></div></div>
+          <div class="pritem" style="transition-delay:.2s"><div class="prico">⏱️</div><div class="prtxt"><strong>Suivi en temps réel impossible</strong><span>Difficulté à connaître l'avancement réel des projets</span></div></div>
+          <div class="pritem" style="transition-delay:.3s"><div class="prico">🔍</div><div class="prtxt"><strong>Manque de traçabilité</strong><span>Échanges client–employé non historisés ni contextualisés</span></div></div>
+          <div class="pritem" style="transition-delay:.4s"><div class="prico">📋</div><div class="prtxt"><strong>Devis lents et non automatisés</strong><span>Processus manuel entraînant perte de temps et d'efficacité</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="qcard">
+          <p>Comment concevoir une plateforme intégrée permettant de <strong>digitaliser, automatiser et optimiser</strong> le processus de réservation de services multimédias, tout en assurant une gestion fluide des projets, de la demande de devis jusqu'à la livraison finale ?</p>
+        </div>
+        <div class="exsols">
+          <div class="exlbl">Solutions existantes &amp; leurs limites</div>
+          <div class="exrow"><div><div class="exname">Monday.com</div><div class="exlim">Solution générique · coût élevé</div></div><div class="extag">Inadaptée</div></div>
+          <div class="exrow"><div><div class="exname">Fiverr</div><div class="exlim">Marketplace · relation client limitée</div></div><div class="extag">Inadaptée</div></div>
+          <div class="exrow"><div><div class="exname">Trello</div><div class="exlim">Pas de cycle devis → livraison intégré</div></div><div class="extag">Partielle</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ SOLUTION ══ -->
+<section id="solution" class="alt">
+  <div class="si">
+    <div class="lbl">Solution proposée</div>
+    <h2 class="ttl">La plateforme Ulysse Media</h2>
+    <p class="dsc">Une solution Full Stack couvrant l'ensemble du cycle de vie d'un projet multimédia — du premier contact à la livraison finale.</p>
+    <div class="sgrid">
+      <div class="scard"><div class="sico">🧾</div><h3>Système de devis structuré</h3><p>Formulaire détaillé avec palette de couleurs, références, fichiers joints. Numéro unique et notifications automatiques.</p></div>
+      <div class="scard" style="transition-delay:.1s"><div class="sico">👥</div><h3>Assignation des employés</h3><p>Attribution manuelle ou suggestion automatique. Étude technique avec estimation, complexité et risques.</p></div>
+      <div class="scard" style="transition-delay:.2s"><div class="sico">💳</div><h3>Paiements échelonnés</h3><p>Acompte 10%, 20% post-meeting, 50% jalons, 20% livraison finale. Intégration Stripe + Webhooks.</p></div>
+      <div class="scard" style="transition-delay:.3s"><div class="sico">📋</div><h3>Gestion de projet</h3><p>Board Kanban, jalons (milestones), livrables et progression. Espace projet créé après paiement de l'acompte.</p></div>
+      <div class="scard" style="transition-delay:.4s"><div class="sico">📅</div><h3>Réunions intelligentes</h3><p>Calendrier interactif, synchronisation Google Calendar, génération automatique de liens Google Meet.</p></div>
+      <div class="scard" style="transition-delay:.5s"><div class="sico">💬</div><h3>Communication temps réel</h3><p>Chat projet Socket.IO, notifications push instantanées, emails Nodemailer automatiques à chaque étape.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ RÔLES ══ -->
+<section id="roles">
+  <div class="si">
+    <div class="lbl">Acteurs du système</div>
+    <h2 class="ttl">Trois rôles, trois expériences</h2>
+    <p class="dsc">Chaque acteur dispose d'une interface et d'un parcours dédiés, adaptés à ses responsabilités.</p>
+    <div class="rtabs">
+      <button class="rtab active" onclick="switchRole('admin',this)">🛡️ Administrateur</button>
+      <button class="rtab" onclick="switchRole('employe',this)">⚙️ Employé</button>
+      <button class="rtab" onclick="switchRole('client',this)">🙋 Client</button>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="rpanel active" id="panel-admin">
+      <div>
+        <div class="rbadge">🛡️ Administrateur</div>
+        <p class="rdesc">Responsable de la supervision globale. Il gère les demandes entrantes, assigne les équipes, valide les estimations et surveille les KPIs de l'ensemble des projets.</p>
+        <div class="rfns">
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Réception et traitement des demandes de devis</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Assignation manuelle ou automatique des employés</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Élaboration et envoi des estimations finales</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Gestion complète des comptes utilisateurs (CRUD + CSV)</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Gestion du catalogue de services et du portfolio</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Tableau de bord KPIs : revenus, projets, devis</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Supervision des paiements Stripe &amp; webhooks</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Planification et suivi des réunions projets</div>
+        </div>
+      </div>
+      <div class="rtl">
+        <div class="rtlbl">Workflow administrateur</div>
+        <div class="tlsteps">
+          <div class="tlstep"><div class="tldot">1</div><div class="tlb"><strong>Réception demande</strong><span>Notification automatique à l'arrivée d'un devis</span></div></div>
+          <div class="tlstep"><div class="tldot">2</div><div class="tlb"><strong>Assignation employé</strong><span>Choix manuel ou suggestion automatique</span></div></div>
+          <div class="tlstep"><div class="tldot">3</div><div class="tlb"><strong>Validation estimation</strong><span>Envoi de l'estimation finale au client</span></div></div>
+          <div class="tlstep"><div class="tldot">4</div><div class="tlb"><strong>Suivi projet</strong><span>Monitoring avancement, jalons, paiements</span></div></div>
+          <div class="tlstep"><div class="tldot">5</div><div class="tlb"><strong>Dashboard &amp; KPIs</strong><span>Visualisation statistiques et performances</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMPLOYÉ -->
+    <div class="rpanel" id="panel-employe">
+      <div>
+        <div class="rbadge">⚙️ Employé</div>
+        <p class="rdesc">Chargé de l'analyse technique et de l'exécution opérationnelle des projets. Il gère les tâches, les jalons, les réunions et assure la livraison des livrables.</p>
+        <div class="rfns">
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Analyse des besoins client et estimation technique</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Soumission d'une étude détaillée (délais, risques, ressources)</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Gestion des tâches projet (Board Kanban)</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Création et suivi des jalons (milestones)</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Dépôt des livrables intermédiaires et finaux</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Mise à jour de la barre de progression du projet</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Planification et rédaction de comptes-rendus</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Tableau de bord : tâches, meetings, jalons</div>
+        </div>
+      </div>
+      <div class="rtl">
+        <div class="rtlbl">Workflow employé</div>
+        <div class="tlsteps">
+          <div class="tlstep"><div class="tldot">1</div><div class="tlb"><strong>Réception assignation</strong><span>Notification d'affectation à un devis</span></div></div>
+          <div class="tlstep"><div class="tldot">2</div><div class="tlb"><strong>Étude technique</strong><span>Estimation temps, complexité, risques</span></div></div>
+          <div class="tlstep"><div class="tldot">3</div><div class="tlb"><strong>Exécution projet</strong><span>Gestion tâches Kanban et jalons</span></div></div>
+          <div class="tlstep"><div class="tldot">4</div><div class="tlb"><strong>Réunions client</strong><span>Planification, Google Meet, comptes-rendus</span></div></div>
+          <div class="tlstep"><div class="tldot">5</div><div class="tlb"><strong>Livraison finale</strong><span>Dépôt livrables après paiement complet</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENT -->
+    <div class="rpanel" id="panel-client">
+      <div>
+        <div class="rbadge">🙋 Client</div>
+        <p class="rdesc">Acteur central de la plateforme. Il explore les services, soumet ses demandes, suit l'avancement de son projet en temps réel et effectue ses paiements sécurisés par étapes.</p>
+        <div class="rfns">
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Consultation du catalogue de services par catégorie</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Soumission de demandes de devis détaillées</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Acceptation ou refus des estimations reçues</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Paiements échelonnés sécurisés via Stripe</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Suivi en temps réel de l'avancement du projet</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Chat projet avec l'équipe assignée (Socket.IO)</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Participation aux réunions via Google Meet</div>
+          <div class="rfn"><div class="rchk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Soumission d'un avis de satisfaction en fin de projet</div>
+        </div>
+      </div>
+      <div class="rtl">
+        <div class="rtlbl">Parcours client</div>
+        <div class="tlsteps">
+          <div class="tlstep"><div class="tldot">1</div><div class="tlb"><strong>Consultation services</strong><span>Catalogue Design, Web, SEO, Vidéo…</span></div></div>
+          <div class="tlstep"><div class="tldot">2</div><div class="tlb"><strong>Demande de devis</strong><span>Formulaire avec brief, fichiers, références</span></div></div>
+          <div class="tlstep"><div class="tldot">3</div><div class="tlb"><strong>Validation + acompte 10%</strong><span>Acceptation estimation + paiement Stripe</span></div></div>
+          <div class="tlstep"><div class="tldot">4</div><div class="tlb"><strong>Suivi projet</strong><span>Chat, progression, réunions Google Meet</span></div></div>
+          <div class="tlstep"><div class="tldot">5</div><div class="tlb"><strong>Livraison &amp; avis</strong><span>Paiement final + satisfaction client</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="alt">
+  <div class="si">
+    <div class="lbl">Intégrations &amp; Services</div>
+    <h2 class="ttl">Des services tiers au cœur du workflow</h2>
+    <p class="dsc">Chaque service est profondément intégré dans le processus métier pour une expérience fluide et automatisée.</p>
+    <div class="svcgrid">
+      <div class="svcard">
+        <div class="svlogo">💳</div><h3>Stripe</h3><div class="svrole">Paiements sécurisés</div>
+        <p>Passerelle de paiement pour les paiements échelonnés avec vérification via webhooks en temps réel.</p>
+        <div class="svfs">
+          <div class="svf"><span class="sva">→</span>Checkout Session sécurisée</div>
+          <div class="svf"><span class="sva">→</span>Acompte 10% pour démarrer le projet</div>
+          <div class="svf"><span class="sva">→</span>Paiements par jalons (20% · 50% · 20%)</div>
+          <div class="svf"><span class="sva">→</span>Webhook pour synchronisation automatique</div>
+          <div class="svf"><span class="sva">→</span>Historique complet des transactions</div>
+        </div>
+      </div>
+      <div class="svcard" style="transition-delay:.15s">
+        <div class="svlogo">📅</div><h3>Google Calendar</h3><div class="svrole">Planification de réunions</div>
+        <p>Synchronisation des réunions projet avec génération automatique de liens Google Meet.</p>
+        <div class="svfs">
+          <div class="svf"><span class="sva">→</span>Intégration Google Calendar API</div>
+          <div class="svf"><span class="sva">→</span>Liens Google Meet auto-générés</div>
+          <div class="svf"><span class="sva">→</span>Rappel email 30 min avant réunion</div>
+          <div class="svf"><span class="sva">→</span>Suivi statut (Planifiée / Terminée / Annulée)</div>
+          <div class="svf"><span class="sva">→</span>Comptes-rendus avec pièces jointes</div>
+        </div>
+      </div>
+      <div class="svcard" style="transition-delay:.3s">
+        <div class="svlogo">📧</div><h3>Nodemailer / SMTP</h3><div class="svrole">Notifications par email</div>
+        <p>Emails automatiques via Nodemailer pour toutes les étapes critiques du cycle projet.</p>
+        <div class="svfs">
+          <div class="svf"><span class="sva">→</span>Confirmation de demande de devis</div>
+          <div class="svf"><span class="sva">→</span>Notification devis disponible</div>
+          <div class="svf"><span class="sva">→</span>Rappels de réunion automatiques</div>
+          <div class="svf"><span class="sva">→</span>Réinitialisation mot de passe sécurisée</div>
+          <div class="svf"><span class="sva">→</span>Notifications de livraison finale</div>
+        </div>
+      </div>
+      <div class="svcard" style="transition-delay:.1s">
+        <div class="svlogo">⚡</div><h3>Socket.IO</h3><div class="svrole">Communication temps réel</div>
+        <p>Communication bidirectionnelle en temps réel pour le chat projet et les notifications instantanées.</p>
+        <div class="svfs">
+          <div class="svf"><span class="sva">→</span>Chat projet en temps réel</div>
+          <div class="svf"><span class="sva">→</span>Notifications push instantanées</div>
+          <div class="svf"><span class="sva">→</span>Mises à jour statut en direct</div>
+          <div class="svf"><span class="sva">→</span>Cloche de notification (NotificationBell)</div>
+        </div>
+      </div>
+      <div class="svcard" style="transition-delay:.25s">
+        <div class="svlogo">🔐</div><h3>JWT + BCrypt</h3><div class="svrole">Sécurité &amp; Authentification</div>
+        <p>Authentification sécurisée avec JWT HS256 et hachage BCrypt pour la protection des comptes.</p>
+        <div class="svfs">
+          <div class="svf"><span class="sva">→</span>Tokens JWT signés HS256</div>
+          <div class="svf"><span class="sva">→</span>Hachage BCrypt des mots de passe</div>
+          <div class="svf"><span class="sva">→</span>Protection routes RBAC (Admin / Employé / Client)</div>
+          <div class="svf"><span class="sva">→</span>Token de réinitialisation haché</div>
+        </div>
+      </div>
+      <div class="svcard" style="transition-delay:.35s">
+        <div class="svlogo">📊</div><h3>Dashboards &amp; KPIs</h3><div class="svrole">Reporting &amp; Analytics</div>
+        <p>Tableaux de bord interactifs avec visualisation des statistiques pour chaque rôle.</p>
+        <div class="svfs">
+          <div class="svf"><span class="sva">→</span>KPIs admin : revenus, projets, devis</div>
+          <div class="svf"><span class="sva">→</span>Dashboard employé : tâches &amp; jalons</div>
+          <div class="svf"><span class="sva">→</span>Graphiques de performance (Chart.js)</div>
+          <div class="svf"><span class="sva">→</span>Avis clients publics post-projet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ STACK ══ -->
+<section id="tech">
+  <div class="si">
+    <div class="stkhead">
+      <div class="lbl" style="justify-content:center">Stack Technologique</div>
+      <h2 class="ttl">Full Stack JavaScript</h2>
+      <p class="dsc" style="margin:0 auto">React · Node.js · MySQL — une architecture moderne, modulaire et performante.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tpill"><div class="tpico">⚛️</div><div class="tpname">React.js</div><div class="tpcat">Frontend</div></div>
+      <div class="tpill" style="transition-delay:.05s"><div class="tpico">🟢</div><div class="tpname">Node.js</div><div class="tpcat">Runtime</div></div>
+      <div class="tpill" style="transition-delay:.1s"><div class="tpico">🚂</div><div class="tpname">Express.js</div><div class="tpcat">API REST</div></div>
+      <div class="tpill" style="transition-delay:.15s"><div class="tpico">🐬</div><div class="tpname">MySQL</div><div class="tpcat">Base de données</div></div>
+      <div class="tpill" style="transition-delay:.2s"><div class="tpico">💳</div><div class="tpname">Stripe</div><div class="tpcat">Paiement</div></div>
+      <div class="tpill" style="transition-delay:.25s"><div class="tpico">📅</div><div class="tpname">Google Calendar</div><div class="tpcat">Réunions</div></div>
+      <div class="tpill" style="transition-delay:.3s"><div class="tpico">📧</div><div class="tpname">Nodemailer</div><div class="tpcat">SMTP / Email</div></div>
+      <div class="tpill" style="transition-delay:.35s"><div class="tpico">⚡</div><div class="tpname">Socket.IO</div><div class="tpcat">Temps réel</div></div>
+      <div class="tpill" style="transition-delay:.4s"><div class="tpico">🔐</div><div class="tpname">JWT + BCrypt</div><div class="tpcat">Sécurité</div></div>
+      <div class="tpill" style="transition-delay:.45s"><div class="tpico">📊</div><div class="tpname">Chart.js</div><div class="tpcat">Visualisation</div></div>
+      <div class="tpill" style="transition-delay:.5s"><div class="tpico">🐙</div><div class="tpname">GitHub</div><div class="tpcat">Versioning</div></div>
+      <div class="tpill" style="transition-delay:.55s"><div class="tpico">🔁</div><div class="tpname">Scrum Agile</div><div class="tpcat">Méthodologie</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">Ulysse<span>.</span>Media</div>
+  <p>Plateforme web Full Stack de réservation de services multimédias &amp; gestion de projets</p>
+  <p style="margin-top:.5rem;font-size:.68rem">React · Node.js · Express · MySQL · Stripe · Google Calendar · Socket.IO</p>
+</footer>
+
+<script>
+function switchRole(role,btn){
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.rpanel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-'+role).classList.add('active');
+}
+
+const animEls=document.querySelectorAll('.pritem,.scard,.svcard,.tpill');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+animEls.forEach(el=>io.observe(el));
+
+const SECS=['hero','problematique','solution','roles','services','tech'];
+const dots=document.querySelectorAll('.pdot');
+dots.forEach(d=>{d.addEventListener('click',()=>{document.getElementById(d.dataset.t).scrollIntoView({behavior:'smooth'});});});
+const sio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i=SECS.indexOf(e.target.id);
+      dots.forEach((d,j)=>d.classList.toggle('active',j===i));
+    }
+  });
+},{threshold:.45});
+SECS.forEach(id=>{const el=document.getElementById(id);if(el)sio.observe(el);});
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40);
+});
+</script>
+</body>
+</html>
